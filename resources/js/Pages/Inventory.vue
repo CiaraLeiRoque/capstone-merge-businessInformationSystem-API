@@ -3063,7 +3063,9 @@ const hideSuggestions = () => {
       class="input-field text-xs p-1"
       @input="fetchBrands"
       @blur="hideSuggestions"
+      
     />
+    <!-- CHANGE MADE IN LOGIN SYSTEM -->
     <ul
       v-if="brandSuggestions.length && showSuggestions"
       class="bg-white border border-gray-300 rounded shadow-md text-sm"
