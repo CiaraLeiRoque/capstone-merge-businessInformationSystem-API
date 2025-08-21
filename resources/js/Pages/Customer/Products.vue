@@ -28,7 +28,7 @@ const profilePicture = ref(null);
 const formatUrl = (url) => {
     // Check if the URL starts with http:// or https://
     if (!/^https?:\/\//i.test(url)) {
-        // Prepend https:// if it doesn't
+        // Attach https:// if it doesn't
         return `https://${url}`;
     }
     return url;
@@ -43,36 +43,6 @@ let currentPage = ref(0);
 
 const PRODUCTS_PER_PAGE = 9;
 
-// const textAreas = reactive({
-//     card1: '',
-//     card1_img: '',
-//     card1_desc: '',
-//     card2: '',
-//     card2_img: '',
-//     card2_desc: '',
-//     card3: '',
-//     card3_img: '',
-//     card3_desc: '',
-//     card4: '',
-//     card4_img: '',
-//     card4_desc: '',
-//     card5: '',
-//     card5_img: '',
-//     card5_desc: '',
-//     card6: '',
-//     card6_img: '',
-//     card6_desc: '',
-//     card7: '',
-//     card7_img: '',
-//     card7_desc: '',
-//     card8: '',
-//     card8_img: '',
-//     card8_desc: '',
-//     card9: '',
-//     card9_img: '',
-//     card9_desc: '',
-//     website_footNote: ''
-// });
 const onSale_toggle=ref('');
 let next = ref(false);
 const lengthArray = ref(null);
@@ -182,7 +152,8 @@ async function fetchProducts() {
                 textAreas.products.push({
                     name: element.product_name,
                     img: element.product_img.replace('products/', ''),
-                    desc: element.product_desc
+                    desc: element.product_desc,
+                    price: element.product_price
                 })
                 
             });
@@ -196,23 +167,23 @@ async function fetchProducts() {
         }
 }
 
-function goTochatPage(){
-    //none pa
+const formatDescription = (description) => {
+  return description.replace(/\n/g, '<br>');
 }
 </script>
 
 <template>
     <Head title="Products" />
         <!-- header -->
-        <div class=" bg-business-website-header flex items-center p-5">
+        <div class="bg-business-website-header flex items-center p-5">
             <div class="ml-[50px] w-[50px] h-[50px]">
                 <img :src='businessInfo.businessImage.value' class="w-full h-full object-cover rounded-full"/>
             </div>
                 <div class="ml-auto flex items-center space-x-[40px] mr-[40px]">
-                    <a class="text-white text-[18px] cursor-pointer" :href="route('homepage')">Home</a>
-                    <a class="text-white text-[18px] cursor-pointer" :href="route('chat_with_us')">Chat with Us</a>
-                    <a class="text-black text-[18px] cursor-pointer" :href="route('products_page')">Products & Services</a>
-                    <a class="text-white text-[18px] cursor-pointer" :href="route('aboutUs_page')">About Us</a>
+                    <a class="text-white rounded-3xl px-4 py-2 transition ease-in-out duration-150 hover:bg-white hover:text-black text-[18px] cursor-pointer" :href="route('homepage')">Home</a>
+                    <a class="text-white rounded-3xl px-4 py-2 transition ease-in-out duration-150 hover:bg-white hover:text-black text-[18px] cursor-pointer" :href="route('chat_with_us')">Chat with Us</a>
+                    <a class="text-black rounded-3xl bg-white px-4 py-2 text-[18px] cursor-pointer" :href="route('products_page')">Products</a>
+                    <a class="text-white rounded-3xl px-4 py-2 transition ease-in-out duration-150 hover:bg-white hover:text-black text-[18px] cursor-pointer" :href="route('aboutUs_page')">About Us</a>
                     <p>|</p>
                     <div v-if="userLogIn===true" class="flex flex-col">
                         <a @click="logout('logout')" class=" cursor-pointer text-white text-[14px] underline">Log Out</a>
@@ -239,36 +210,45 @@ function goTochatPage(){
         <div class=" bg-website-main flex min-h-screen relative" style="min-height: calc(100vh + 800px);">
 
 <div class="flex flex-col items-center p-3 absolute top-[10px] left-0 right-0 bottom-[500px] m-auto">
-    <p class="mt-[30px] text-[40px]  text-white font-bold  text-center">Products</p>
-    <p class="mt-[10px] text-[20px]  text-white  text-center">
+    <p class="mt-[30px] text-[60px]  text-black font-bold  text-center">Products</p>
+    <p class="mt-[10px] text-[20px]  text-black  text-center">
         A list of all the quality products provided. 
         Best prices and quality guaranteed.
     </p>
     <div v-if="onSale_toggle==='true'">
-    <a  class="mt-[10px] text-[20px] text-white  text-center" :href="route('sale')"><u>Check out our on SALE products</u></a>
+    <a  class="mt-[10px] text-[20px] text-black  text-center" :href="route('sale')"><u>Check out our on SALE products</u></a>
 </div>
 </div>
 
-<div class="mt-[30px] mx-auto my-auto flex flex-wrap justify-center gap-4 w-full max-w-screen-lg mt-[10px] px-4 pt-[200px]">
-    <div v-for="(row, rowIndex) in chunkArray(textAreas.products, 3)" :key="rowIndex" class="flex justify-between gap-4">            
-        <div v-for="(product, index) in row" :key="index" class="flex flex-col bg-white w-[340px] h-[360px] p-4 rounded-lg shadow-lg border border-gray-200">
-                    <img :src="`/storage/products/${product.img}`" class="w-full h-4/5 object-cover" />
-                    <p class="text-black text-[18px] mt-[10px] text-center">{{ product.name }}</p>
-                    <p class="text-black text-[14px] text-center">{{ product.desc }}</p>
-                </div>
+<div class="mt-[30px] mx-auto my-auto flex flex-wrap justify-center gap-4 w-full max-w-screen-lg mt px-4 pt-[200px]">
+    <div v-for="(row, rowIndex) in chunkArray(textAreas.products, 3)" :key="rowIndex" class="flex justify-between gap-6 items-start justify-center ">
+        <div v-for="(product, index) in row" :key="index" class="flex flex-col w-[340px] h-auto min-h-[400px] flex-shrink-0 rounded-xl flex-shrink-0 rounded-xl shadow-lg overflow-hidden bg-gradient-to-br from-gray-900 to-gray-800 border border-gray-700 transition-transform duration-300 hover:scale-105">
+            <div class="relative">
+                <img :src="`/storage/products/${product.img}`" class="w-full h-[320px] object-cover" alt="Product image" />
+                <div class="absolute top-0 left-0 right-0 p-4 flex justify-between items-start">
+                    <h3 class="text-white text-lg font-semibold bg-black bg-opacity-50 px-2 py-1 rounded">{{ product.name }}</h3>
+                    <span class="text-white text-lg font-bold bg-black bg-opacity-50 px-2 py-1 rounded">{{ product.price }}</span>
+            </div>
+                <div class="p-4 text-center flex-grow">
+                    <p class="text-center text-gray-300 text-sm" v-html="formatDescription(product.desc)"></p>
+            </div>
+        </div>
+
+
     </div>
-    <div class="block mx-auto">
+
+    <div>
         <button v-if="buttonVisible===true" @click="showMore" class="cursor-pointer bg-white border border-white rounded-sm py-6 px-9">Show More</button>
-        
     </div>
 </div>
 
 
         </div>
+        </div>
     </section>
 
     <section>
-        <div class="bg-website-main flex flex-col min-h-screen" style="min-height: calc(70vh);">
+        <div class="bg-website-main1 flex flex-col min-h-screen" style="min-height: calc(70vh);">
 
             <!-- Footnote -->
             <div class="mt-[50px] w-full">
@@ -318,7 +298,28 @@ function goTochatPage(){
 
 </section>
 </template>
-<style>
+<style scoped>
+
+body, html {
+  overflow-x: hidden;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.bg-website-main,
+.bg-website-main1 {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Ensure all sections have full width */
+section {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
 .icon-color {
     background-color: #306091;
 }

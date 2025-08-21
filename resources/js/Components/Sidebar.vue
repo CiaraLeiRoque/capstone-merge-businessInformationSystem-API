@@ -38,26 +38,29 @@ async function getWebsiteInfo(){
         
     }
 
-    function navigateAndHiddenReload(routeName) {
-    // Check reloadOnce from Pinia store
-    if (reloadStore.reloadOnce === 0) {
-        reloadStore.setReloadOnce(1); // Update the store to prevent further reloads
-        console.log("ReloadOnce updated to:", reloadStore.reloadOnce);
-        // Navigate to the new page
-        window.location.href = route(routeName);
 
-        // Set up a listener for when the page becomes hidden (during reload)
-        document.addEventListener('visibilitychange', function listener() {
-            if (document.visibilityState === 'hidden') {
-                document.removeEventListener('visibilitychange', listener);
-                window.location.reload(true); // Reload the page
-            }
-        });
-    } else {
-        // Just navigate without reloading if `reloadOnce` is already set to 1
-        window.location.href = route(routeName);
+    function navigateAndHiddenReload(routeName) {
+    window.addEventListener('beforeunload', function listener() {
+        window.removeEventListener('beforeunload', listener);
+        localStorage.setItem('reloadAfterNavigation', 'true');
+    });
+    window.location.href = route(routeName);
     }
-}
+
+    // function navigateAndHiddenReload(routeName) {
+
+    //         // Navigate to the new page
+    //         window.location.href = route(routeName);
+
+    //         // Set up a listener for when the page becomes hidden (during reload)
+    //         document.addEventListener('visibilitychange', function listener() {
+    //             if (document.visibilityState === 'hidden') {
+    //                 document.removeEventListener('visibilitychange', listener);
+    //                 window.location.reload(true); // Reload the page
+    //             }
+    //         });
+        
+    // }
 
 
 // Reset the reloadOnce counter when you navigate away or on another condition
@@ -69,7 +72,7 @@ function resetReloadOnce() {
 </script>
 
 <template>
-    <div class="sidebar dark:bg-gray-800 fixed sm:relative sm:translate-x-0 -translate-x-full">
+    <div style="background-color: #1a202c;" class="sidebar fixed sm:relative sm:translate-x-0 -translate-x-full">
         <div class="logo text-white">
             <div class="items-center flex flex-col text-center pt-5 px-10" v-if="state.isLoading">
                 <img :src="'/storage/business_logos/' + state.businessImage" :alt="state.businessName">
@@ -86,12 +89,12 @@ function resetReloadOnce() {
             <ul>
                 <li class="flex items-center mb-4"><Link :href="route('home')" :class="{ active: route().current('home') }">
                     <HomeIcon class="size-6"/>
-                    <span class="ml-3">Home</span>
+                    <span class="ml-3">Dashboard</span>
                 </Link></li>
 
                 <li class="flex items-center mb-4"><Link :href="route('website')" :class="{ active: route().current('website') }">
                     <GlobeAltIcon class="size-6"/>
-                    <span class="ml-3">Website</span>
+                    <span class="ml-3">Website Analytics</span>
                 </Link></li>
 
                 <li class="flex items-center mb-4"><Link :href="route('chats')" :class="{ active: route().current('chats') }">
@@ -113,7 +116,7 @@ function resetReloadOnce() {
 
                 <li class="flex items-center mb-4"><Link :href="route('finance')" :class="{ active: route().current('finance') }">
                     <BuildingLibraryIcon class="size-6"/>
-                    <span class="ml-3">Finance</span>
+                    <span class="ml-3">Expenses</span>
                 </Link></li>
 
                 <!-- <li class="flex items-center mb-4">

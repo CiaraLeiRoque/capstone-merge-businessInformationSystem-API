@@ -296,7 +296,7 @@ try {
     </div>
 
     <section>
-        <div class="bg-website-main flex flex-col min-h-screen" style="min-height: calc(70vh);">
+        <div class="bg-website-main1 flex flex-col min-h-screen" style="min-height: calc(70vh);">
 
             <div class="w-full">
                 <hr class="border-white mx-auto w-11/12">
@@ -346,6 +346,26 @@ try {
 </section>
 </template>
 <style>
+body, html {
+  overflow-x: hidden;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.bg-website-main,
+.bg-website-main1 {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Ensure all sections have full width */
+section {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
 .icon-color {
     background-color: #306091; 
 }

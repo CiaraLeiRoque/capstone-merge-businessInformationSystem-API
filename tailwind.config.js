@@ -13,13 +13,14 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Montserrat','Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Montserrat', 'Figtree', ...defaultTheme.fontFamily.sans],
+                poppins: ['Poppins', 'sans-serif'], 
 
             },
             colors: {
-                'business-website-header': '#667984',
-                'website-main': '#1a202c',
-                'website-main1': '#1A518A',
+                'business-website-header': '#1a202c',
+                'website-main': '#ffffff',
+                'website-main1': '#1a202c',
             }
         },
     },
