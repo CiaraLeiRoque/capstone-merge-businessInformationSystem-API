@@ -589,14 +589,32 @@ function sortByAmount() {
                         </div>  
                     </div>
 
-                    <div class="flex justify-end mt-4 mr-10 space-x-4">
-                        <button @click="showAddFinanceModal = true" class="hover:bg-blue-600 transition hover:scale-105 ease-in-out duration-150 bg-blue-500 text-white py-2 px-4 rounded">+ Add Finance</button>
-                        <button @click="showFinanceCategoriesModal = true" class="hover:bg-gray-600 transition hover:scale-105 ease-in-out duration-150 bg-gray-500 text-white py-2 px-4 rounded">Categories</button>
-                        <button @click="printFinanceSummaryByDate()" class=" hover:bg-gray-600 transition hover:scale-105 ease-in-out duration-150 bg-gray-500 text-white py-2 px-4 rounded">
-                        <font-awesome-icon icon="fa-solid fa-print" size="sm" />
-                        Print Finance Summary
+                   <div class="flex justify-end mt-4 mr-10 space-x-4">
+                        <button @click="showAddFinanceModal = true" 
+                            class="hover:bg-blue-600 transition hover:scale-105 ease-in-out duration-150 bg-blue-500 text-white py-2 px-4 rounded">
+                            + Add Finance
+                        </button>
+
+                        <button @click="showFinanceCategoriesModal = true" 
+                            class="hover:bg-gray-600 transition hover:scale-105 ease-in-out duration-150 bg-gray-500 text-white py-2 px-4 rounded">
+                            Categories
+                        </button>
+
+                        <button @click="printFinanceSummaryByDate()" 
+                            class="hover:bg-gray-600 transition hover:scale-105 ease-in-out duration-150 bg-gray-500 text-white py-2 px-4 rounded flex items-center space-x-2">
+      
+                            <svg xmlns="http://www.w3.org/2000/svg" 
+                                viewBox="0 0 24 24" 
+                                fill="currentColor" 
+                                class="w-5 h-5">
+                                <path d="M17 9V3H7v6H3v10h4v4h10v-4h4V9h-4zM9 5h6v4H9V5zm6 14H9v-4h6v4zm4-6c-.55 0-1-.45-1-1s.45-1 1-1 
+                                        1 .45 1 1-.45 1-1 1z"/>
+                            </svg>
+
+                            <span>Print Finance Summary</span>
                         </button>
                     </div>
+
 
                 </div>
             </div>
@@ -1031,13 +1049,21 @@ function sortByAmount() {
                 >
                     Cancel
                 </button>
-                <button 
-                @click.prevent="printFinancesByDate" 
-                class="hover:bg-blue-600 block transition hover:scale-105 ease-in-out duration-150 bg-blue-500 text-white py-2 px-4 rounded"
+               <button 
+                    @click.prevent="printFinancesByDate" 
+                    class="hover:bg-blue-600 block transition hover:scale-105 ease-in-out duration-150 bg-blue-500 text-white py-2 px-4 rounded flex items-center"
                 >
-                <font-awesome-icon icon="fa-solid fa-print" class="mr-2" />
-                Print Finance Summary
+                    <svg xmlns="http://www.w3.org/2000/svg" 
+                        viewBox="0 0 24 24" 
+                        fill="currentColor" 
+                        class="w-5 h-5 mr-2">
+                        <path d="M17 9V3H7v6H3v10h4v4h10v-4h4V9h-4zM9 5h6v4H9V5zm6 14H9v-4h6v4zm4-6c-.55 0-1-.45-1-1s.45-1 1-1 
+                                1 .45 1 1-.45 1-1 1z"/>
+                    </svg>
+
+                    <span>Print Finance Summary</span>
                 </button>
+
             </div>
             </div>
         </div>

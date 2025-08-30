@@ -502,9 +502,18 @@ function checkNegative() {
                             @change="onProfilePictureChange"
                         >
 
-                        <label for="profile-upload" class="absolute bottom-0 right-0 bg-gray-800 text-white p-2 rounded-full cursor-pointer flex items-center justify-center w-8 h-8 z-30">
-                            <i class="fas fa-camera"></i>
+                        <label for="profile-upload" 
+                            class="absolute bottom-0 right-0 bg-gray-800 text-white p-2 rounded-full cursor-pointer flex items-center justify-center w-8 h-8 z-30">
+
+                        <!-- Camera SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" 
+                            fill="currentColor" class="w-5 h-5">
+                            <path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4z"/>
+                            <path d="M20 5h-3.2l-1.5-2.1A1 1 0 0014.4 2H9.6a1 1 0 00-.8.4L7.3 5H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2zm0 13H4V7h3.8l1.5-2h5.4l1.5 2H20v11z"/>
+                        </svg>
+
                         </label>
+
 
                         <!-- Centered overlay for hover effect -->
                         <div class="absolute inset-0 pl-5 bg-gray-800 bg-opacity-50 flex items-center justify-center text-white text-sm font-bold opacity-0 rounded-full group-hover:opacity-100 transition-opacity z-10">

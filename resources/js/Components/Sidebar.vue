@@ -72,7 +72,7 @@ function resetReloadOnce() {
 </script>
 
 <template>
-    <div style="background-color: #1a202c;" class="sidebar fixed sm:relative sm:translate-x-0 -translate-x-full">
+   <div style="background-color: #1a202c;" class="sidebar fixed sm:relative sm:translate-x-0 -translate-x-full">
         <div class="logo text-white">
             <div class="items-center flex flex-col text-center pt-5 px-10" v-if="state.isLoading">
                 <img :src="'/storage/business_logos/' + state.businessImage" :alt="state.businessName">
@@ -84,78 +84,136 @@ function resetReloadOnce() {
             </div>
         </div>
 
-        
-        <nav>
-            <ul>
-                <li class="flex items-center mb-4"><Link :href="route('home')" :class="{ active: route().current('home') }">
-                    <HomeIcon class="size-6"/>
-                    <span class="ml-3">Dashboard</span>
-                </Link></li>
+    <nav>
+      <ul>
+        <!-- Dashboard -->
+        <li class="flex items-center mb-4">
+          <Link :href="route('home')" :class="{ active: route().current('home') }">
+            <!-- Home.svg -->
+            <svg viewBox="0 0 45 40" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 22L23 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5.70703 19.7072L22.707 2.70715" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5.70703 19.7072L5.70703 38.7072" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M39.707 19.7072L22.707 2.70715" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M39.707 19.7072V38.7072" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M27.707 38.7072H39.707" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M27.707 38.7072V25.7072" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18.707 25.7072L27.707 25.7072" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18.707 25.7072V38.7072" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5.70703 38.7072L18.707 38.7072" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M43.707 21.7072L23 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="ml-3">Dashboard</span>
+          </Link>
+        </li>
 
-                <li class="flex items-center mb-4"><Link :href="route('website')" :class="{ active: route().current('website') }">
-                    <GlobeAltIcon class="size-6"/>
-                    <span class="ml-3">Website Analytics</span>
-                </Link></li>
+        <!-- Website -->
+        <li class="flex items-center mb-4">
+          <Link :href="route('website')" :class="{ active: route().current('website') }">
+            <!-- Website.svg -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M2 12h20" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M12 2a15 15 0 010 20a15 15 0 010-20z" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
 
-                <li class="flex items-center mb-4"><Link :href="route('chats')" :class="{ active: route().current('chats') }">
-                    <ChatBubbleLeftRightIcon class="size-6"/>
-                    <span class="ml-3">Chats</span>
-                </Link></li>
+            <span class="ml-3">Website Analytics</span>
+          </Link>
+        </li>
 
-                <li class="flex items-center mb-4">
-                    <a href="#" @click.prevent="navigateAndHiddenReload('inventory')" :class="{ active: route().current('inventory') }">
-                        <ArchiveBoxIcon class="size-6"/>
-                        <span class="ml-3">Inventory</span>
-                    </a>
-                </li> 
+        <!-- Chats -->
+        <li class="flex items-center mb-4">
+          <Link :href="route('chats')" :class="{ active: route().current('chats') }">
+            <!-- Chats.svg -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 4h16v12H5.17L4 17.17V4z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M8 10h8M8 7h8" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span class="ml-3">Chats</span>
+          </Link>
+        </li>
 
-                <li class="flex items-center mb-4"><Link :href="route('invoice')" :class="{ active: route().current('invoice') }">
-                    <ReceiptPercentIcon class="size-6"/>
-                    <span class="ml-3">Invoice</span>
-                </Link></li>
+        <!-- Inventory -->
+        <li class="flex items-center mb-4">
+          <a href="#" @click.prevent="navigateAndHiddenReload('inventory')" :class="{ active: route().current('inventory') }">
+            <!-- Inventory.svg -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M3 10h18" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span class="ml-3">Inventory</span>
+          </a>
+        </li>
 
-                <li class="flex items-center mb-4"><Link :href="route('finance')" :class="{ active: route().current('finance') }">
-                    <BuildingLibraryIcon class="size-6"/>
-                    <span class="ml-3">Expenses</span>
-                </Link></li>
+        <!-- Invoice -->
+        <li class="flex items-center mb-4">
+          <Link :href="route('invoice')" :class="{ active: route().current('invoice') }">
+            <!-- Receipt.svg -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span class="ml-3">Invoice</span>
+          </Link>
+        </li>
 
-                <!-- <li class="flex items-center mb-4">
-                    <a href="#" @click.prevent="navigateAndHiddenReload('invoice')" :class="{ active: route().current('invoice') }">
-                        <ArchiveBoxIcon class="size-6"/>
-                        <span class="ml-3">Invoice</span>
-                    </a>
-                </li> 
+        <!-- Finance -->
+        <li class="flex items-center mb-4">
+          <Link :href="route('finance')" :class="{ active: route().current('finance') }">
+            <!-- Finance.svg -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M8 14v2M12 10v6M16 8v8" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span class="ml-3">Expenses</span>
+          </Link>
+        </li>
 
-                <li class="flex items-center mb-4">
-                    <a href="#" @click.prevent="navigateAndHiddenReload('finance')" :class="{ active: route().current('finance') }">
-                        <BuildingLibraryIcon class="size-6"/>
-                        <span class="ml-3">Finance</span>
-                    </a>
-                </li> -->
+        <!-- Settings -->
+        <li class="flex items-center mb-4">
+          <Link :href="route('BusinessInfo')" :class="{ active: route().current('BusinessInfo') }">
+            <!-- Settings.svg -->
+            <svg viewBox="0 0 77 77" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <mask id="settings-gear-hole">
+                <rect width="77" height="77" fill="#fff"/>
+                <circle cx="38" cy="39" r="8" fill="#000"/>
+                </mask>
+            </defs>
+            <path
+                d="M34.2362 18.8758C35.2627 14.3318 41.7373 14.3318 42.7638 18.8758C43.429 21.8209 46.8086 23.2207 49.3614 21.6087C53.3004 19.1213 57.8787 23.6996 55.3913 27.6386C53.7793 30.1914 55.1791 33.571 58.1242 34.2362C62.6682 35.2627 62.6682 41.7373 58.1242 42.7638C55.1791 43.429 53.7793 46.8086 55.3913 49.3614C57.8787 53.3004 53.3004 57.8787 49.3614 55.3913C46.8086 53.7793 43.429 55.1791 42.7638 58.1242C41.7373 62.6682 35.2627 62.6682 34.2362 58.1242C33.571 55.1791 30.1914 53.7793 27.6386 55.3913C23.6996 57.8787 19.1213 53.3004 21.6087 49.3614C23.2207 46.8086 21.8209 43.429 18.8758 42.7638C14.3318 41.7373 14.3318 35.2627 18.8758 34.2362C21.8209 33.571 23.2207 30.1914 21.6087 27.6386C19.1213 23.6996 23.6996 19.1213 27.6386 21.6087C30.1914 23.2207 33.571 21.8209 34.2362 18.8758Z"
+                fill="currentColor"
+                mask="url(#settings-gear-hole)"
+            />
+            </svg>
+            <span class="ml-2">Business Information</span>
+          </Link>
+        </li>
 
-                <li class="flex items-center mb-4"><Link :href="route('BusinessInfo')" :class="{ active: route().current('BusinessInfo') }">
-                    <Cog6ToothIcon class="size-6"/>
-                    <span class="ml-2">Business Information</span>
-                </Link></li>
-
-                <li class="flex items-center mb-4"><Link :href="route('backup-main')" :class="{ active: route().current('backup-main') }">
-                    <ArrowDownTrayIcon class="size-6"/>
-                    <span class="ml-2">Backup and<br>Restore</span>
-                </Link></li>
-            </ul>
-        </nav>
-    </div>
+        <!-- Backup -->
+        <li class="flex items-center mb-4">
+          <Link :href="route('backup-main')" :class="{ active: route().current('backup-main') }">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 8v4l3 3M20 12a8 8 0 11-16 0 8 8 0 0116 0z" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+            <span class="ml-2">Backup and<br>Restore</span>
+          </Link>
+        </li>
+      </ul>
+    </nav>
+  </div>
 </template>
+
+
 
 <style scoped>
 .sidebar {
-    width: 250px;
-    transition: all 0.3s ease;
-    z-index: 100;
-    height: 150vh;
-    box-shadow: 2px 0px 12px rgba(0, 0, 0, 0.1);
+  width: 250px;
+  transition: all 0.3s ease;
+  z-index: 100;
+  height: 150vh;
+  box-shadow: 2px 0px 12px rgba(0, 0, 0, 0.1);
 }
-
 
 .sidebar h1 {
     font-size: 1.25rem;
@@ -190,12 +248,29 @@ nav ul li a {
     padding: 0.75rem 1rem;
     transition: background-color 0.2s ease-in-out;
 }
-
 nav ul li a svg {
-    margin-right: 10px;
-    margin-left:37px; 
-    width: 30px;
-    height: 30px;
+  margin-right: 10px;
+  margin-left: 37px;
+  width: 30px;
+  height: 30px;
+}
+
+nav ul li a.active,
+nav ul li a:hover {
+  background-color: #ddd;
+  color: #202c34;
+}
+
+
+nav ul li a {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #f0f0f0;
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  transition: background-color 0.2s ease-in-out;
 }
 
 nav ul li a span {
@@ -204,18 +279,6 @@ nav ul li a span {
     text-align: left; 
 }
 
-nav ul li a.active { 
-    width: 100%;
-    background-color: #ddd;
-    color: #202c34;
-    
-}
-
-nav ul li a:hover {
-    width: 100%;
-    background-color: #ddd;
-    color: #202c34;
-}
 
 
 .logo {
@@ -246,6 +309,9 @@ nav ul li a:hover {
     background-color: #ddd;
     color: #202c34;
 }
+
+
+
 
 
 
